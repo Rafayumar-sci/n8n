@@ -1,0 +1,189 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2539bd6f-98a6-462b-9a44-071566b590a3",
+      "name": "When chat message received",
+      "webhookId": "9745aa17-066c-4721-ad9e-56537949083e"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "b155377b-3159-4e10-bf87-3def2ededade",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        112,
+        272
+      ],
+      "id": "970000a9-8a74-40e1-9129-f2d3d9c4662b",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "b7pgMnmTalF0mORj",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1MPFHeins2MRjVknKRBQSEIg95k3Cr0j4-4NMsX66MgI",
+          "mode": "list",
+          "cachedResultName": "planner",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MPFHeins2MRjVknKRBQSEIg95k3Cr0j4-4NMsX66MgI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MPFHeins2MRjVknKRBQSEIg95k3Cr0j4-4NMsX66MgI/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        544,
+        160
+      ],
+      "id": "5db311c9-b369-4e06-b0ce-199c37658d10",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "g5Z4ur2LHxkdlLHn",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        368,
+        208
+      ],
+      "id": "153ac480-c1c8-4878-8216-80ada118ddf6",
+      "name": "Send a message in Gmail",
+      "webhookId": "e0584f11-b0b2-4396-b132-da3480a65887",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Xosu8kO4Chwhj93A",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "fc5608a8-ff24-4f59-800f-69451b531113",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5ceb32e6-c544-4ba6-b8c2-0361a0b2e2bd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f24b0cd381d9beaf7d72c6d0581e5cda35313c60cc65f15ecf8e8818abe07daa"
+  },
+  "id": "6ZG013ntkeWgiGJR",
+  "tags": []
+}
